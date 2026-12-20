@@ -25,7 +25,7 @@ export async function findEntitiesFromUrl<K extends keyof typeof entityTypes>(ty
     const entityType = entityTypes[type]
 
     const apiUrl = new URL("/ws/2/url?fmt=json&inc=" + entityType.inc, location.href)
-    for (const url of urls) {
+    for (const url of new Set(urls)) {
         apiUrl.searchParams.append("resource", url)
     }
     const res = await fetch(apiUrl.href)
