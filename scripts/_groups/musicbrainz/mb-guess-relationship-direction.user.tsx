@@ -5,7 +5,7 @@ defineUserScript({
     name: "MB: Guess relationship direction",
     description: "Guess Direction by their types. Only a few types are supported (e.g. voiced by, member of).",
     namespace: "https://rinsuki.net",
-    version: "0.1.0",
+    version: "0.1.1",
     grant: "none",
     match: [
         "https://*.musicbrainz.org/artist/*/edit",
@@ -14,12 +14,12 @@ defineUserScript({
     includeContributionURL: true,
 })
 
-const ARTIST_TYPE_ID_CHARACTER = 4
+const ARTIST_TYPE_ID_PERSON = 1
 const ARTIST_TYPE_ID_GROUP = 2
 
 const patterns = new Map<number, {cb: (e: RelatableEntityT) => boolean, backward: boolean}[]>([
-    [/* member of */ 103, [{ cb: (e) => e.entityType === "artist" && e.typeID === ARTIST_TYPE_ID_GROUP, backward: false }]],
-    [/* voiced by */ 292, [{ cb: (e) => e.entityType === "artist" && e.typeID === ARTIST_TYPE_ID_CHARACTER, backward: false }]],
+    [/* member of */ 103, [{ cb: (e) => e.entityType === "artist" && e.typeID !== ARTIST_TYPE_ID_GROUP, backward: true }]],
+    [/* voiced by */ 292, [{ cb: (e) => e.entityType === "artist" && e.typeID === ARTIST_TYPE_ID_PERSON, backward: true }]],
 ])
 
 let trueOldValue: RelationshipDialogStateT | undefined | null
